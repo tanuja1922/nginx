@@ -1,0 +1,16 @@
+FROM ubuntu:20.04
+
+# Disable interactive prompts during build
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install nginx
+RUN apt-get update && apt-get install -y nginx && apt-get clean
+
+# Copy HTML files into nginx web directory
+COPY html /var/www/html
+
+# Expose port 80
+EXPOSE 80
+
+# Run nginx in foreground
+CMD ["nginx", "-g", "daemon off;"]

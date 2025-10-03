@@ -1,0 +1,12 @@
+services:
+  webserver:
+    build: ./nginx
+    container_name: my-nginx
+    ports:
+      - "8080:80"   # host:container
+    networks:
+      - webnet
+
+networks:
+  webnet:
+    driver: bridge
